@@ -114,6 +114,16 @@
     .chip{padding:6px 13px;font-size:.78rem}
   }
 </style>
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?a07f966748d4796f6ac2622c223b3ec8";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
 
@@ -126,7 +136,7 @@
         <span class="brand-name">书哥 Steven.Luo</span>
       </span>
     </a>
-    <a href="index.html" class="btn btn-ghost" style="padding:10px 20px">← 返回首页</a>
+    <a href="index.html" class="btn btn-ghost" style="padding:10px 20px" data-track="返回主页">← 返回主页</a>
   </div>
 </header>
 
@@ -370,7 +380,7 @@
 
   <div class="wrap">
     <div class="cta">
-      <a href="index.html" class="btn btn-ghost">← 返回首页</a>
+      <a href="index.html" class="btn btn-ghost" data-track="返回主页">← 返回主页</a>
       <a href="index.html#contact" class="btn btn-primary">预约一次咨询</a>
     </div>
     <p class="note">截图来自真实交易与回访记录，部分买家昵称已由平台脱敏；如需核对原始记录，可在咨询时提供。</p>
@@ -383,5 +393,18 @@
   </div>
 </footer>
 
+<!-- 行为埋点：返回主页 -->
+<script>
+(function () {
+  var page = document.title || location.pathname;
+  var links = document.querySelectorAll('a[data-track="返回主页"]');
+  Array.prototype.forEach.call(links, function (link, idx) {
+    link.addEventListener('click', function () {
+      if (!window._hmt) return;
+      _hmt.push(['_trackEvent', '导航', '返回主页', page + ' #' + (idx + 1)]);
+    });
+  });
+})();
+</script>
 </body>
 </html>

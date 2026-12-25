@@ -309,8 +309,27 @@
       .author-avatar, .ch-logo, .foot-avatar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     }
   </style>
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?a07f966748d4796f6ac2622c223b3ec8";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
+<!-- 返回主页按钮 -->
+<a class="back-home" href="index.html" id="backHome" aria-label="返回主页">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M15 18l-6-6 6-6"/>
+  </svg>
+  <span>返回主页</span>
+</a>
+
   <article class="page">
 
     <!-- ============ COVER ============ -->
@@ -533,7 +552,32 @@
               .lab { font-family: var(--font-body); font-weight: 700; fill: var(--ink); font-size: 15px; }
               .sub { font-family: var(--font-body); fill: var(--muted); font-size: 11px; }
               .ring { fill: none; stroke-width: 2; }
-            </style>
+            
+  /* ===== 返回主页（浮动按钮） ===== */
+  .back-home{
+    position:fixed;left:20px;bottom:20px;z-index:900;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 18px;border-radius:999px;
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;font-weight:600;line-height:1;letter-spacing:.02em;
+    color:#fff;text-decoration:none;
+    background:var(--accent,var(--teal,#3d7d99));
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 6px 20px rgba(20,40,50,.22);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:transform .2s ease,box-shadow .2s ease,background .2s ease,opacity .2s;
+  }
+  .back-home:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,40,50,.30);
+    background:var(--accent2,var(--teal-dark,#2c5f75));color:#fff}
+  .back-home:active{transform:translateY(0)}
+  .back-home svg{width:14px;height:14px;flex:0 0 14px}
+  @media(max-width:600px){
+    .back-home{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+      padding:9px 13px;font-size:12.5px;opacity:.95}
+    body{padding-bottom:62px}
+  }
+  @media print{.back-home{display:none!important}}
+</style>
           </defs>
           <circle class="ring" cx="180" cy="120" r="90" stroke="var(--accent)" fill="var(--accent)" fill-opacity="0.10"></circle>
           <circle class="ring" cx="280" cy="120" r="90" stroke="var(--accent2)" fill="var(--accent2)" fill-opacity="0.10"></circle>
@@ -796,4 +840,22 @@
   </script>
 
 
+<!-- 行为埋点：返回主页 / 章节跳转 -->
+<script>
+(function () {
+  var page = document.title || location.pathname;
+  var back = document.getElementById('backHome');
+  if (back) {
+    back.addEventListener('click', function () {
+      if (window._hmt) { _hmt.push(['_trackEvent', '导航', '返回主页', page]); }
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || !window._hmt) return;
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30) || a.getAttribute('href');
+    _hmt.push(['_trackEvent', '阅读', '章节跳转', label]);
+  }, true);
+})();
+</script>
 </body></html>
